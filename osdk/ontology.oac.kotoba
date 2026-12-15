@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-zmb
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.zmbmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-zmb")
+  (:iri-base "https://itonami.cloud/ns/zmb-market-entry-compliance#")
+
+  (class :zmb-market-entry-compliance/OperatorEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:zmb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :zmb-market-entry-compliance/entityId)
+    (:required [:zmb-market-entry-compliance/entityId :zmb-market-entry-compliance/legalName :zmb-market-entry-compliance/incorporationDate :zmb-market-entry-compliance/isForeignEntity :zmb-market-entry-compliance/annualRevenueZar :zmb-market-entry-compliance/primaryIsicCode])
+    (:invariant "An OperatorEntity must have a valid incorporationDate and a non-empty primaryIsicCode before any ProcurementRegistration can be created.")
+    (:meaning "Invariant gate"))
+
+  (class :zmb-market-entry-compliance/ProcurementRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:zmb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :zmb-market-entry-compliance/registrationId)
+    (:required [:zmb-market-entry-compliance/registrationId :zmb-market-entry-compliance/status :zmb-market-entry-compliance/submittedDate :zmb-market-entry-compliance/expiryDate :zmb-market-entry-compliance/isRenewal :zmb-market-entry-compliance/registrationFeeZar :zmb-market-entry-compliance/entityId :zmb-market-entry-compliance/obligationId])
+    (:invariant "CompliancePhase records linked to a ProcurementRegistration must form a totally ordered sequence by sequenceOrder with no gaps; isBlocking p")
+    (:meaning "State-machine constraint"))
+
+  (class :zmb-market-entry-compliance/TaxComplianceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:zmb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :zmb-market-entry-compliance/complianceId)
+    (:required [:zmb-market-entry-compliance/complianceId :zmb-market-entry-compliance/zraTaxPayerNumber :zmb-market-entry-compliance/vatRegistrationStatus :zmb-market-entry-compliance/payeEmployerNumber :zmb-market-entry-compliance/lastFilingDate :zmb-market-entry-compliance/isCompliant :zmb-market-entry-compliance/entityId])
+    (:invariant "A ProcurementRegistration cannot transition to APPROVED status unless the associated OperatorEntity's TaxComplianceRecord has isCompliant eq")
+    (:meaning "Pre-condition invariant"))
+
+  (class :zmb-market-entry-compliance/LocalContentObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:zmb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :zmb-market-entry-compliance/obligationId)
+    (:required [:zmb-market-entry-compliance/obligationId :zmb-market-entry-compliance/regulationReference :zmb-market-entry-compliance/minimumLocalContentPercent :zmb-market-entry-compliance/applicableSector :zmb-market-entry-compliance/effectiveDate :zmb-market-entry-compliance/isEnforced])
+    (:invariant "Any LocalContentObligation with isEnforced true and effectiveDate in the past must be linked to at least one ProcurementRegistration in its")
+    (:meaning "Regulatory invariant"))
+
+  (class :zmb-market-entry-compliance/CompliancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:zmb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :zmb-market-entry-compliance/phaseId)
+    (:required [:zmb-market-entry-compliance/phaseId :zmb-market-entry-compliance/phaseName :zmb-market-entry-compliance/sequenceOrder :zmb-market-entry-compliance/startedAt :zmb-market-entry-compliance/completedAt :zmb-market-entry-compliance/isBlocking :zmb-market-entry-compliance/registrationId :zmb-market-entry-compliance/changeId])
+    (:invariant "A RegulatoryChange with impactLevel HIGH or CRITICAL and requiresAction true must be acknowledged within 72 hours of detectedAt, or the asso")
+    (:meaning "Governor invariant"))
+
+  (class :zmb-market-entry-compliance/RegulatoryChange
+    (:extends [:kotoba/Resource])
+    (:implements [:zmb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :zmb-market-entry-compliance/changeId)
+    (:required [:zmb-market-entry-compliance/changeId :zmb-market-entry-compliance/sourceAuthority :zmb-market-entry-compliance/changeDescription :zmb-market-entry-compliance/impactLevel :zmb-market-entry-compliance/detectedAt :zmb-market-entry-compliance/requiresAction])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A monitored regulatory change affecting market-entry or procurement compliance in Zambia."))
+
+  (relation :zmb-market-entry-compliance/operatorHasProcurementRegistration
+    (:from :zmb-market-entry-compliance/OperatorEntity)
+    (:to :zmb-market-entry-compliance/ProcurementRegistration)
+    (:foreign-key :zmb-market-entry-compliance/entityId))
+
+  (relation :zmb-market-entry-compliance/operatorHasTaxCompliance
+    (:from :zmb-market-entry-compliance/OperatorEntity)
+    (:to :zmb-market-entry-compliance/TaxComplianceRecord)
+    (:foreign-key :zmb-market-entry-compliance/entityId))
+
+  (relation :zmb-market-entry-compliance/procurementRegistrationInPhase
+    (:from :zmb-market-entry-compliance/ProcurementRegistration)
+    (:to :zmb-market-entry-compliance/CompliancePhase)
+    (:foreign-key :zmb-market-entry-compliance/registrationId))
+
+  (relation :zmb-market-entry-compliance/localContentObligationAppliesToRegistration
+    (:from :zmb-market-entry-compliance/LocalContentObligation)
+    (:to :zmb-market-entry-compliance/ProcurementRegistration)
+    (:foreign-key :zmb-market-entry-compliance/obligationId))
+
+  (relation :zmb-market-entry-compliance/regulatoryChangeAffectsPhase
+    (:from :zmb-market-entry-compliance/RegulatoryChange)
+    (:to :zmb-market-entry-compliance/CompliancePhase)
+    (:foreign-key :zmb-market-entry-compliance/changeId))
+
+  (action :zmb-market-entry-compliance/submit-procurement-registration
+    (:target :zmb-market-entry-compliance/ProcurementRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a new procurement registration for an operator, transitioning status from DRAFT to SUBMITTED."))
+
+  (action :zmb-market-entry-compliance/advance-compliance-phase
+    (:target :zmb-market-entry-compliance/CompliancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark the current compliance phase as completed and transition to the next phase in the workflow."))
+
+  (action :zmb-market-entry-compliance/flag-tax-non-compliance
+    (:target :zmb-market-entry-compliance/TaxComplianceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set isCompliant to false and record the reason for tax non-compliance detection."))
+
+  (action :zmb-market-entry-compliance/acknowledge-regulatory-change
+    (:target :zmb-market-entry-compliance/RegulatoryChange)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Acknowledge a detected regulatory change and trigger review of affected compliance phases."))
+
+  (action :zmb-market-entry-compliance/renew-procurement-registration
+    (:target :zmb-market-entry-compliance/ProcurementRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a renewal of an expiring procurement registration, creating a new SUBMITTED record linked to the operator."))
+
+)
