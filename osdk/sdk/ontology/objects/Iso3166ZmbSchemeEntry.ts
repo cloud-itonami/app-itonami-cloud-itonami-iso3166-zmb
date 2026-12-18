@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcurementRegistration } from './ProcurementRegistration.js';
-import type { RegulatoryChange } from './RegulatoryChange.js';
+import type { Iso3166ZmbConceptNode } from './Iso3166ZmbConceptNode.js';
+import type { Iso3166ZmbReceipt } from './Iso3166ZmbReceipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,41 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CompliancePhase {
+export namespace Iso3166ZmbSchemeEntry {
   export type PropertyKeys =
-    | 'changeId'
-    | 'completedAt'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBlocking'
-    | 'phaseId'
-    | 'phaseName'
-    | 'registrationId'
-    | 'sequenceOrder'
-    | 'startedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly procurementRegistration: $SingleLinkAccessor<ProcurementRegistration>;
-    readonly regulatoryChange: $SingleLinkAccessor<RegulatoryChange>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Iso3166ZmbConceptNode.ObjectSet;
+    readonly persistenceReceipts: Iso3166ZmbReceipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChangeId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly changeId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,39 +88,33 @@ export namespace CompliancePhase {
     /**
      *   property status: active
      *
-     *   display name: 'IsBlocking'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isBlocking: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'RevisionLabel'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationId'
+     *   display name: 'SchemeCode'
      */
-    readonly registrationId: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SequenceOrder'
+     *   display name: 'SchemeEntryId'
      */
-    readonly sequenceOrder: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StartedAt'
-     */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -126,35 +130,35 @@ export namespace CompliancePhase {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CompliancePhase, CompliancePhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166ZmbSchemeEntry, Iso3166ZmbSchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CompliancePhase.Props = keyof CompliancePhase.Props,
-  > = $Osdk.Instance<CompliancePhase, OPTIONS, K>;
+    K extends keyof Iso3166ZmbSchemeEntry.Props = keyof Iso3166ZmbSchemeEntry.Props,
+  > = $Osdk.Instance<Iso3166ZmbSchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CompliancePhase.Props = keyof CompliancePhase.Props,
+    K extends keyof Iso3166ZmbSchemeEntry.Props = keyof Iso3166ZmbSchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CompliancePhase extends $ObjectTypeDefinition {
+export interface Iso3166ZmbSchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CompliancePhase';
-  primaryKeyApiName: 'phaseId';
+  apiName: 'Iso3166ZmbSchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CompliancePhase.ObjectSet;
-    props: CompliancePhase.Props;
-    linksType: CompliancePhase.Links;
-    strictProps: CompliancePhase.StrictProps;
-    requiredProps: 'phaseId';
-    apiName: 'CompliancePhase';
-    description: 'A phase in the market-entry compliance workflow, tracked through the phase state machine (src/marketentry/phase.cljk).';
-    displayName: 'Compliance Phase';
+    objectSet: Iso3166ZmbSchemeEntry.ObjectSet;
+    props: Iso3166ZmbSchemeEntry.Props;
+    linksType: Iso3166ZmbSchemeEntry.Links;
+    strictProps: Iso3166ZmbSchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Iso3166ZmbSchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISO3166-ZMB).';
+    displayName: 'ISO3166-ZMB Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,31 +166,39 @@ export interface CompliancePhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      procurementRegistration: $ObjectMetadata.Link<ProcurementRegistration, false>;
-      regulatoryChange: $ObjectMetadata.Link<RegulatoryChange, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Iso3166ZmbConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Iso3166ZmbReceipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'phaseId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChangeId'
+       *   display name: 'CanonicalParentScheme'
        */
-      changeId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,39 +226,33 @@ export interface CompliancePhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBlocking'
+       *   display name: 'OntologyVerificationState'
        */
-      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'RevisionLabel'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationId'
+       *   display name: 'SchemeCode'
        */
-      registrationId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SequenceOrder'
+       *   display name: 'SchemeEntryId'
        */
-      sequenceOrder: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StartedAt'
-       */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +266,21 @@ export interface CompliancePhase extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CompliancePhase';
+    rid: 'ri.Iso3166ZmbSchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'phaseId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CompliancePhase = {
+export const Iso3166ZmbSchemeEntry = {
   type: 'object',
-  apiName: 'CompliancePhase',
+  apiName: 'Iso3166ZmbSchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'phaseId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CompliancePhase',
+    rid: 'ri.Iso3166ZmbSchemeEntry',
   },
-} satisfies CompliancePhase & { internalDoNotUseMetadata: { rid: string } } as CompliancePhase;
+} satisfies Iso3166ZmbSchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Iso3166ZmbSchemeEntry;

@@ -8,19 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace acknowledgeRegulatoryChange {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    changeDescription: {
-      displayName: 'ChangeDescription';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    changeId: {
-      displayName: 'ChangeId';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,11 +29,11 @@ export namespace acknowledgeRegulatoryChange {
       nullable: false;
       type: 'timestamp';
     };
-    detectedAt: {
-      displayName: 'DetectedAt';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,20 +53,32 @@ export namespace acknowledgeRegulatoryChange {
       nullable: false;
       type: 'string';
     };
-    impactLevel: {
-      displayName: 'ImpactLevel';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    requiresAction: {
-      displayName: 'RequiresAction';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    sourceAuthority: {
-      displayName: 'SourceAuthority';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,16 +98,16 @@ export namespace acknowledgeRegulatoryChange {
   };
 
   /**
-   * Acknowledge a detected regulatory change and trigger review of affected compliance phases.
+   * Record a verified crosswalk edge from ISO3166-ZMB.
    */
   export interface Params {
-    readonly changeDescription: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly changeId: ActionParam.PrimitiveType<'string'>;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly detectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +115,15 @@ export namespace acknowledgeRegulatoryChange {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly impactLevel: ActionParam.PrimitiveType<'string'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly requiresAction?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceAuthority: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace acknowledgeRegulatoryChange {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Acknowledge a detected regulatory change and trigger review of affected compliance phases.
+     * Record a verified crosswalk edge from ISO3166-ZMB.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: acknowledgeRegulatoryChange.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<acknowledgeRegulatoryChange.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Acknowledge a detected regulatory change and trigger review of affected compliance phases.
+ * Record a verified crosswalk edge from ISO3166-ZMB.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} changeDescription
- * @param {ActionParam.PrimitiveType<"string">} changeId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [detectedAt]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} impactLevel
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresAction]
- * @param {ActionParam.PrimitiveType<"string">} sourceAuthority
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface acknowledgeRegulatoryChange extends ActionDefinition<acknowledgeRegulatoryChange.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'acknowledgeRegulatoryChange';
-    description: 'Acknowledge a detected regulatory change and trigger review of affected compliance phases.';
-    displayName: 'Acknowledge Regulatory Change';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-ZMB.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      RegulatoryChange: {
+      Iso3166ZmbCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: acknowledgeRegulatoryChange.ParamsDefinition;
-    rid: 'ri.action.acknowledge-regulatory-change';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'acknowledge-regulatory-change';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: acknowledgeRegulatoryChange.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'acknowledgeRegulatoryChange';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'acknowledge-regulatory-change';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const acknowledgeRegulatoryChange: acknowledgeRegulatoryChange = {
-  apiName: 'acknowledgeRegulatoryChange',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'acknowledge-regulatory-change',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
