@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcurementRegistration } from './ProcurementRegistration.js';
+import type { Iso3166ZmbConceptNode } from './Iso3166ZmbConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LocalContentObligation {
+export namespace Iso3166ZmbCrosswalkEdge {
   export type PropertyKeys =
-    | 'applicableSector'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'effectiveDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnforced'
-    | 'minimumLocalContentPercent'
-    | 'obligationId'
-    | 'regulationReference'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applicableRegistrations: ProcurementRegistration.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166ZmbConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicableSector'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicableSector: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +58,9 @@ export namespace LocalContentObligation {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace LocalContentObligation {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforced'
+     *   display name: 'MappingRelation'
      */
-    readonly isEnforced: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinimumLocalContentPercent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly minimumLocalContentPercent: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObligationId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly obligationId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegulationReference'
+     *   display name: 'TargetConceptCode'
      */
-    readonly regulationReference: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace LocalContentObligation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LocalContentObligation, LocalContentObligation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166ZmbCrosswalkEdge, Iso3166ZmbCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LocalContentObligation.Props = keyof LocalContentObligation.Props,
-  > = $Osdk.Instance<LocalContentObligation, OPTIONS, K>;
+    K extends keyof Iso3166ZmbCrosswalkEdge.Props = keyof Iso3166ZmbCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166ZmbCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LocalContentObligation.Props = keyof LocalContentObligation.Props,
+    K extends keyof Iso3166ZmbCrosswalkEdge.Props = keyof Iso3166ZmbCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LocalContentObligation extends $ObjectTypeDefinition {
+export interface Iso3166ZmbCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LocalContentObligation';
-  primaryKeyApiName: 'obligationId';
+  apiName: 'Iso3166ZmbCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LocalContentObligation.ObjectSet;
-    props: LocalContentObligation.Props;
-    linksType: LocalContentObligation.Links;
-    strictProps: LocalContentObligation.StrictProps;
-    requiredProps: 'obligationId';
-    apiName: 'LocalContentObligation';
-    description: 'A local-content rule or obligation applicable to a government contract under the Zambia Local Content and Local Participation Regulations.';
-    displayName: 'Local Content Obligation';
+    objectSet: Iso3166ZmbCrosswalkEdge.ObjectSet;
+    props: Iso3166ZmbCrosswalkEdge.Props;
+    linksType: Iso3166ZmbCrosswalkEdge.Links;
+    strictProps: Iso3166ZmbCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166ZmbCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-ZMB concepts to external registries.';
+    displayName: 'ISO3166-ZMB Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface LocalContentObligation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableRegistrations: $ObjectMetadata.Link<ProcurementRegistration, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166ZmbConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'obligationId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicableSector'
+       *   display name: 'CanonicalTargetId'
        */
-      applicableSector: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +193,9 @@ export interface LocalContentObligation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
+       *   display name: 'CrosswalkEdgeId'
        */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface LocalContentObligation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforced'
+       *   display name: 'MappingRelation'
        */
-      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinimumLocalContentPercent'
+       *   display name: 'OntologyVerificationState'
        */
-      minimumLocalContentPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObligationId'
+       *   display name: 'RepositoryAnchorId'
        */
-      obligationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegulationReference'
+       *   display name: 'TargetConceptCode'
        */
-      regulationReference: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface LocalContentObligation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.LocalContentObligation';
+    rid: 'ri.Iso3166ZmbCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'obligationId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LocalContentObligation = {
+export const Iso3166ZmbCrosswalkEdge = {
   type: 'object',
-  apiName: 'LocalContentObligation',
+  apiName: 'Iso3166ZmbCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'obligationId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LocalContentObligation',
+    rid: 'ri.Iso3166ZmbCrosswalkEdge',
   },
-} satisfies LocalContentObligation & { internalDoNotUseMetadata: { rid: string } } as LocalContentObligation;
+} satisfies Iso3166ZmbCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166ZmbCrosswalkEdge;
